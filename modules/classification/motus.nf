@@ -52,7 +52,12 @@ process collate_motus {
 
 	script:
 	"""
-	motus merge -i ${motus_res} -o motus_all.tsv -db ${motus_db_path}
+	files=( ${motus_res} )
+    if [ "\${#files[@]}" -eq 1 ]; then
+        cp "\${files[0]}" motus_all.tsv
+    else
+		motus merge -i ${motus_res} -o motus_all.tsv -db ${motus_db_path}
+	fi
 
 	cat <<-END_VERSIONS > versions_motus_final.yml
 	"${task.process}":
