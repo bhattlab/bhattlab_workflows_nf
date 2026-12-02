@@ -61,15 +61,28 @@ Sample_1,</path/to/reads/>reads_sample1_1.fq.gz,</path/to/reads/>reads_sample1_2
 Sample_2,</path/to/reads/>reads_sample2_1.fq.gz,</path/to/reads/>reads_sample2_2.fq.gz,</path/to/reads/>reads_sample2_orphans.fq.gz
 ```
 
-For single-end short read data or long-read data, the input would be:
+For single-end short read data, the input would be:
 ```
 sampleID,reads
 Sample_1,</path/to/reads/>cleaned_reads_1.fq.gz
 Sample_2,</path/to/reads/>cleaned_reads_2.fq.gz
 ```
-and you again would have to set the `single_end` or `long_read`
-parameters to `true`.
+and you again would have to set the `single_end` parameter to `true`.
 
+## Input for Long-read data
+
+Since we include now both Flye **and** myloasm as long-read assemblers, the
+assembly input holds an identifier for which method was used. Therefore, the
+`assemblies.csv` file will look like this:
+```
+sampleID,contigs
+Sample_1_flye,</path/to/assembly/>/flye/contigs_sample1.fa
+Sample_1_myloasm,</path/to/assembly/>/myloasm/contigs_sample1.fa
+Sample_2_flye,</path/to/assembly/>/flye/contigs_sample2.fa
+Sample_2_myloasm,</path/to/assembly/>/myloasm/contigs_sample2.fa
+```
+If you want to use your custom input, keep this in mind, otherwise the workflow
+will not produce any results.
 
 ### Custom input
 
