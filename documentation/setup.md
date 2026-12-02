@@ -32,17 +32,25 @@ the [`run.config`](../config/run.config) file as well.
 
 ## Installing Nextflow
 
-On SCG, nextflow is already installed and can be loaded via `module load`. 
-Please note that you need the right version of java as well for it to work. 
+If you are in the Bhattlab and working on SCG, nextflow is already installed 
+and can be loaded via `module load`. Please note that you might need the right 
+version of java as well for it to work. 
 Therefore, add the following lines to your script:
 
 ```bash
 module load nextflow/24.04.4
 ```
 
-If you are running these workflows on another system, good luck! You can find
-a good documentation for installing Nextflow 
+If you are running these workflows on another system, you can find a good 
+documentation for installing Nextflow 
 [here](https://www.nextflow.io/docs/latest/getstarted.html#installation).
+
+The easiest would probably be to use `micromamba`
+```
+micromamba create env -n nextflow 
+micromamba activate nextflow
+micromamba install bioconda::nextflow
+```
 
 ## Databases and host reference genomes
 
@@ -107,6 +115,14 @@ cd <your-sylph-database-location>
 wget http://faust.compbio.cs.cmu.edu/sylph-stuff/gtdb-r232-c200-dbv2.syl2db
 ```
 
+You will also have to download the taxonomy files for sylph:
+```bash
+singularity shell --bind ./:/mnt docker://ghcr.io/jakob-wirbel/micromamba-focal-classification:v1.0
+cd /mnt
+# download all taxonomy files (~50 MB)
+sylph-tax download --download-to ./
+```
+
 ### CheckM database
 
 You will also need to download the database for checkM. This is available through 
@@ -126,7 +142,7 @@ rm checkm_data_2015_01_16.tar.gz
 ### GTDB-tk database
 
 The documentation for GTDB-tk can be found 
-[here]().
+[here](https://ecogenomics.github.io/GTDBTk/).
 The current version of this workflow uses the version `v2.8.0`, so you will
 need the following database:
 
@@ -134,7 +150,7 @@ need the following database:
 cd <your-gtdbtk-database-location>
 wget https://data.gtdb.ecogenomic.org/releases/release226/226.0/auxillary_files/gtdbtk_package/full_package/gtdbtk_r232_data.tar.gz
 md5sum gtdbtk_r232_data.tar.gz
-# expected output: 24b476ea5a4ef30519d461e56cc4a27f
+# expected output: 25a59e0352b1fd150c589f56559767d4
 # if you do not see this output, something went wrong and you need to download
 # the database again!
 tar -xvzf gtdbtk_r232_data.tar.gz
