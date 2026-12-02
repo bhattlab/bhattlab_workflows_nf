@@ -1,6 +1,6 @@
-# Classificaiton
+# Classification
 
-The classificaiton pipeline will perform taxonomic classification
+The classification pipeline will perform taxonomic classification
 with MetaPhlAn, mOTUs, and Sylph
 
 ### Short reads
