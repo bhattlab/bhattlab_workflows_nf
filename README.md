@@ -25,32 +25,27 @@ find more workflows.
 
 ### Quickstart
 
-If you're in the Bhatt lab and working on SCG, you should clone this 
-repository to your folder:
+You can get started by cloning this repository to your folder:
 ```bash
 git clone git@github.com:bhattlab/bhattlab_workflows_nf.git
 ```
-You can then run a workflow like this:
+You can then run a workflow with `nextflow` like this:
 
 ```bash
-module load nextflow/24.04.4
-
 nextflow run </path/to/this/repo>/workflows/preprocessing.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file params.yml \
+    -profile slurm \
 	-with-trace -with-report -resume
 ```
 
-Note that you might have to modify the `params.yml` 
-file according to your project. There is a template in the [config 
-folder](config/params.yml), as a start.  
-Other users will need to change these options (see [Running a 
-workflow](documentation/running.md))
-
+Note that you have to modify the `params.yml` file according to your project. 
+There is a template in the [config folder](config/params.yml), as a start.  
 
 **Important**  
 Once everything is done and ran correctly, you should delete all the 
-unnecessary temporary files and save us space on SCG! 
+unnecessary temporary files and save space.
+
 Just remove the `work` folder from wherever you called the nextflow command: 
 ```
 rm -r ./work
