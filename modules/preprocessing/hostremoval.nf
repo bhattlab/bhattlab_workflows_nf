@@ -59,6 +59,7 @@ process hostremoval {
 
 }
 
+params.base_modification = false
 process hostremoval_lr {
     publishDir params.outdir + "/cleaned_reads/", mode: params.publish_mode, pattern: "reads_*"
     tag "Host removal for $sample_id"
@@ -74,8 +75,9 @@ process hostremoval_lr {
     path "versions.yml", emit: versions
 
     script:
+    def y_flag = params.base_modification ? '-y' : ''
     """
-    minimap2 -x map-ont -t ${task.cpus} -y -a ${host_genome_location}/${bwa_index_base} ${reads} > out.sam
+    minimap2 -x map-ont -t ${task.cpus} ${y_flag} -a ${host_genome_location}/${bwa_index_base} ${reads} > out.sam
     samtools fastq --threads ${task.cpus} -T '*' -n -f4 out.sam > reads_${sample_id}.fastq
     gzip reads_${sample_id}.fastq  
     echo "${sample_id},${params.outdir}/cleaned_reads/reads_${sample_id}.fastq.gz" > ${sample_id}.location
