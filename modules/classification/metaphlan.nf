@@ -31,9 +31,6 @@ process metaphlan {
 	fi
 
 	sgb_to_gtdb_profile.py -i metaphlan_${sample_id}.out -o metaphlan_${sample_id}_gtdb.out
-	sed -i '1i\
-		#mpa_vJan21_CHOCOPhlAnSGB_202103
-		' metaphlan_${sample_id}_gtdb.out
 	cat <<-END_VERSIONS > versions_metaphlan_a.yml
 	"${task.process}":
 	    bowtie2: \$( bowtie2 --version | head -n 1 | sed "s/.*version //g" )
