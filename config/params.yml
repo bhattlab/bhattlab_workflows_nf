@@ -22,6 +22,10 @@ publish_mode: "link"
 # Are you running this process on long-reads from ONT?
 long_reads: false
 
+# do the long-read fastq files contain modification calls? If yes,
+# set it to true to keep the modifications after the host removal step.
+base_modification: false
+
 # Are you running this process on single-end reads?
 single_end: false
 
@@ -68,7 +72,7 @@ motus_db_path: "/<path-to-your-databases>/motus_db/v4.1.0/"
 metaphlan_db_path: "/<path-to-your-databases>/metaphlan_db/vJan26/"
 
 # parameters for sylph
-sylph_db_path: "/<path-to-your-databases>/sylph_db/gtbd-r323/gtdb-r232-c200-dbv2.syl2db"
+sylph_db_path: "/<path-to-your-databases>/sylph_db/gtbd-r232/gtdb-r232-c200-dbv2.syl2db"
 sylph_tax_path: "/<path-to-your-databases>/sylph_db/taxonomies/gtdb_r232_metadata.tsv.gz"
 
 #########################################################################
@@ -87,7 +91,7 @@ semibin2_environment: "human_gut"
 checkm_db_path: "/<path-to-your-databases>/checkm_db/2015_01_16/"
 
 # path to the GTDB database
-gtdb_db_path: "/<path-to-your-databases>/GTDBTK/release323/"
+gtdb_db_path: "/<path-to-your-databases>/GTDBTK/release232/"
 
 #########################################################################
 # Viral classification databases
