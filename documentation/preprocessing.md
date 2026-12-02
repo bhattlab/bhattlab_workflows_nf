@@ -42,6 +42,7 @@ Then, you can run the workflow like this:
 nextflow run </path/to/this/repo>/workflows/preprocessing.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file params.yml \
+	-profile slurm \
 	-with-trace -with-report
 ```
 
@@ -111,6 +112,7 @@ can supply it when calling the nextflow process like this:
 nextflow run </path/to/this/repo>/workflows/preprocessing.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file params.yml \
+	-profile slurm \
 	-with-trace -with-report --raw_reads ./sample_sheet.csv
 ```
 

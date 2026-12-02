@@ -26,6 +26,7 @@ Then, you can run the workflow like this:
 nextflow run </path/to/this/repo>/workflows/viral_annotation.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file params.yml \
+	-profile slurm \
 	-with-trace -with-report
 ```
 
@@ -55,6 +56,7 @@ nextflow process like this:
 nextflow run </path/to/this/repo>/workflows/viral_annotation.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file params.yml \
+	-profile slurm \
 	-with-trace -with-report --assemblies ./assemblies.csv
 ```
 

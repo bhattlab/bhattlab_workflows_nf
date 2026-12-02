@@ -28,6 +28,7 @@ module load nextflow/24.04.4
 nextflow run </path/to/this/repo>/workflows/preprocessing.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file ./params.yml \
+	-profile slurm \
 	-with-trace -with-report
 ```
 
@@ -43,6 +44,7 @@ module load nextflow/24.04.4
 nextflow run </path/to/this/repo>/workflows/assembly.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file ./params.yml \
+	-profile slurm \
 	-with-trace -with-report
 ```
 
@@ -52,11 +54,10 @@ If you want to run the same preprocessing then for a different project,
 simply duplicate the `params.yml` file and adjust the `outdir` and `raw_reads`
 parameter and you can just run the same workflow on your new data like this:
 ```bash
-module load nextflow/24.04.4
-
 nextflow run </path/to/this/repo>/workflows/preprocessing.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file ./params_new_project.yml \
+	-profile slurm \
 	-with-trace -with-report
 ```
 
@@ -74,11 +75,10 @@ reads to the same `outdir`. It will also add the processing statistics (
 reads after deduplication, etc) to the files in the stats folder.
 
 ```bash
-module load nextflow/24.04.4
-
 nextflow run </path/to/this/repo>/workflows/assembly.nf \
 	-c </path/to/this/repo>/config/run.config \
 	-params-file ./params.yml \
+	-profile slurm \
 	-with-trace -with-report --raw_reads additional_samples.csv
 ```
 
